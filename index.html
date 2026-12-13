@@ -28371,7 +28371,8 @@ if(typeof window.cfRegisterView==='function'){
          Death) is Rank only, no toggle. Mode/sort/movement state is in-memory and
          reset on every Leagues open. Movement markers (▲2/▼1) compare against the
          previous DATA pull only — never against a sort change or re-render.
-         Default sort: PTS once anyone has points, PROJ before that; whole-week
+         Default sort: PROJ until the whole league is final, so the table # matches
+         the card's rank hero (Matt, 2026-12-13); whole-week
          final / historic = PTS only. Pregame PTS ranks read "—". */
       var LSR=(window.__cfLSRank=window.__cfLSRank||{});
       var wkSig='';try{wkSig=(typeof activeSeason!=='undefined'?activeSeason:'')+'-'+(typeof activeWeek!=='undefined'?activeWeek:'');}catch(e){}
@@ -28395,7 +28396,7 @@ if(typeof window.cfRegisterView==='function'){
         var lgFinal=!!fin||(L.length>0&&L.every(function(t){return t.fin;}));
         var anyP=!lgFinal&&L.some(function(t){return !t.fin&&t.proj!=null;});
         var anyPts=L.some(function(t){return (+t.score||0)!==0;});
-        var key=(!anyP)?'pts':(st.sort||(anyPts?'pts':'proj'));
+        var key=(!anyP)?'pts':(st.sort||'proj');
         var byPts=(key==='pts'&&anyPts),noRank=(key==='pts'&&!anyPts);
         var val=(noRank&&!anyP)?function(){return null;}:function(t){if(byPts||t.fin)return +t.score||0;return t.proj;};
         var nmCmp=function(x,y){return String(x.name||'').localeCompare(String(y.name||''));};
@@ -28405,6 +28406,30 @@ if(typeof window.cfRegisterView==='function'){
         var rec=LSR[name];
         if(!rec||rec.sig!==sig){rec=LSR[name]={sig:sig,ref:am,ranks:now,marks:{}};}
         else if(rec.ref!==am){var mv0={};if(!noRank)Object.keys(now).forEach(function(id){var p=rec.ranks[id];if(p!=null&&p!==now[id])mv0[id]=p-now[id];});rec.ref=am;rec.ranks=now;rec.marks=mv0;}
+
+        /* RANK HERO (Matt, 2026-12-13; mock: mocks/league-scores-aligned-mock.html),
+           Leagues view only. Your place among every team in the league this week:
+           projected final until the whole league is final, then final scores.
+           Same value + tiebreak as the PROJ sort, so it matches the table's #.
+           Color by thirds of the league: top third green, middle blue, bottom red.
+           Grey high/low line underneath on the same basis. */
+        var heroHtml='';
+        if(XH){try{
+          var hv=function(t){if(lgFinal||t.fin)return +t.score||0;return t.proj;};
+          var meT=null;L.forEach(function(t){if(t.mine)meT=t;});
+          if(meT&&(lgFinal||anyP)&&hv(meT)!=null){
+            var hs=L.filter(function(t){return hv(t)!=null;}).sort(function(x,y){return (hv(y)-hv(x))||nmCmp(x,y);});
+            var hr=hs.indexOf(meT)+1,hn=L.length,h3=Math.round(hn/3);
+            var hcls=hr<=h3?'good':(hr>hn-h3?'bad':'meh');
+            var ordn=function(n){var s2=['th','st','nd','rd'],v=n%100;return n+(s2[(v-20)%10]||s2[v]||s2[0]);};
+            heroHtml='<div class="lv-hero"><span class="k '+hcls+'">'+ordn(hr)+'</span><span class="t">of '+hn+(lgFinal?' this week · Final':' projected this week')+'</span></div>';
+            if(hs.length>=2){
+              var hiT=hs[0],loT=hs[hs.length-1];
+              var hlSeg=function(lbl,t){return '<span>'+lbl+' <b>'+cfEsc(mask(cfMaskTeam,t.name)||'—')+'</b> <span class="m">'+fp(hv(t))+'</span></span>';};
+              heroHtml+='<div class="lv-proj cf-ls-hl">'+hlSeg(lgFinal?'High':'Proj. high',hiT)+'<span class="cf-ls-hl-sep">·</span>'+hlSeg('Low',loT)+'</div>';
+            }
+          }
+        }catch(e){heroHtml='';}}
 
         var colhd,rows;
         if(mode==='match'){
@@ -28453,7 +28478,13 @@ if(typeof window.cfRegisterView==='function'){
           }).join('');
           colhd='<div class="cf-ls-colhd" data-lv-key="ls:'+ek+':hd"><span class="cf-ls-hd1">'+(T.rankOnly?'':segHtml('rank'))+'</span>'+(anyP?sortBtn('proj',key==='proj'):'<span></span>')+sortBtn('pts',key==='pts')+'<span></span></div>';
         }
-        body+='<div class="cf-ls-league" data-league="'+ek+'"><button type="button" class="cf-ls-hbtn" aria-expanded="'+(open?'true':'false')+'"><span class="cf-ls-chev'+(open?' open':'')+'"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span><span class="cf-ls-lname">'+cfEsc(mask(cfMaskLeague,name))+'</span></button><div class="cf-ls-panel"'+(open?'':' hidden')+'>'+colhd+rows+'</div></div>';
+        if(XH){
+          body+='<div class="cf-ls-league lv-card'+(heroHtml?'':' no-hero')+'" data-league="'+ek+'" data-open="'+(open?'true':'false')+'"><button type="button" class="cf-ls-hbtn lv-hd" aria-expanded="'+(open?'true':'false')+'"><span class="lv-ttl"><span class="lv-lg cf-ls-lname">'+cfEsc(mask(cfMaskLeague,name))+'</span></span><span class="cf-ls-chev lv-chev'+(open?' open':'')+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>'
+            +(heroHtml?'<div class="lv-top cf-ls-top" data-lv-key="ls:'+ek+':hero">'+heroHtml+'</div>':'')
+            +'<div class="cf-ls-panel lv-body"'+(open?'':' hidden')+'>'+colhd+rows+'</div></div>';
+        }else{
+          body+='<div class="cf-ls-league" data-league="'+ek+'"><button type="button" class="cf-ls-hbtn" aria-expanded="'+(open?'true':'false')+'"><span class="cf-ls-chev'+(open?' open':'')+'"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span><span class="cf-ls-lname">'+cfEsc(mask(cfMaskLeague,name))+'</span></button><div class="cf-ls-panel"'+(open?'':' hidden')+'>'+colhd+rows+'</div></div>';
+        }
       });
       host.innerHTML=(XH?'':'<button type="button" class="cf-ls-modhead" aria-expanded="'+(modOpen?'true':'false')+'" aria-label="Collapse or expand League Scores"><span class="cf-ls-modwm">LEAGUE SCORES</span><span class="cf-ls-modchev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button>')+'<div class="cf-ls-body"'+(modOpen?'':' hidden')+'>'+body+'</div>';
       var mh=host.querySelector('.cf-ls-modhead'),mb=host.querySelector('.cf-ls-body');
@@ -28461,7 +28492,7 @@ if(typeof window.cfRegisterView==='function'){
       Array.prototype.forEach.call(host.querySelectorAll('.cf-ls-league'),function(el,li){
         var c=leagues[li];
         var btn=el.querySelector('.cf-ls-hbtn'),panel=el.querySelector('.cf-ls-panel'),chev=el.querySelector('.cf-ls-chev');
-        if(btn){var nm=el.getAttribute('data-league');btn.addEventListener('click',function(){var now=!OPEN[nm];OPEN[nm]=now;btn.setAttribute('aria-expanded',now?'true':'false');if(panel)panel.hidden=!now;if(chev)chev.classList.toggle('open',now);});}
+        if(btn){var nm=el.getAttribute('data-league');var lsTog=function(){var now=!OPEN[nm];OPEN[nm]=now;btn.setAttribute('aria-expanded',now?'true':'false');if(panel)panel.hidden=!now;if(chev)chev.classList.toggle('open',now);if(el.hasAttribute('data-open'))el.setAttribute('data-open',now?'true':'false');};btn.addEventListener('click',lsTog);var lsTop=el.querySelector('.cf-ls-top');if(lsTop)lsTop.addEventListener('click',lsTog);}
         /* Rows carry their drawer key (data-ls-mk) -- Rank rows are per TEAM and
            re-sort every refresh, so rows can't be mapped to matchups by index. */
         Array.prototype.forEach.call(el.querySelectorAll('.cf-ls-row[data-ls-mk]'),function(rowEl){
@@ -28700,10 +28731,34 @@ if(typeof window.cfRegisterView==='function'){
 #view-leagues .lv-hero .k.lv-st-k.bad{color:var(--enemy);}
 /* League Scores league names use the same title type as Division Watch + Standings cards. */
 #view-leagues .cf-ls-lname{font:700 14px/1.2 var(--font-sans);letter-spacing:-0.01em;color:var(--ink-900);}
-/* League Scores arrow on the RIGHT like the Division Watch / Standings cards: same 14px chevron, down when closed, up when open. */
-#view-leagues .cf-ls-chev{order:2;transform:rotate(90deg);}
-#view-leagues .cf-ls-chev.open{transform:rotate(-90deg);}
-#view-leagues .cf-ls-chev svg{width:14px;height:14px;stroke-width:2.6;}
+/* League Scores cards = Division Watch / Standings cards (Matt, 2026-12-13; mock: mocks/league-scores-aligned-mock.html):
+   tile card + rank hero, the table opens INSIDE the card on the Standings grid,
+   your row = the Standings tint, no per-row arrow (rows still tap to the drawer). */
+#view-leagues .cf-ls-body{gap:10px;}
+#view-leagues .cf-ls-body .lv-card+.lv-card{margin-top:0;}
+#view-leagues .cf-ls-league.no-hero .lv-hd{padding-bottom:12px;}
+#view-leagues .cf-ls-lname{flex:0 1 auto;}
+#view-leagues .cf-ls-chev{transform:none;}
+#view-leagues .lv-card[data-open="true"] .cf-ls-chev{transform:rotate(180deg);}
+#view-leagues .cf-ls-hl{display:flex;flex-wrap:wrap;column-gap:6px;row-gap:2px;}
+#view-leagues .cf-ls-hl>span{white-space:nowrap;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+#view-leagues .cf-ls-hl b{font-weight:700;color:var(--ink-700);}
+#view-leagues .cf-ls-hl .m{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-700);}
+#view-leagues .cf-ls-panel.lv-body{margin:0;border:0;border-top:1px solid var(--tile-line);border-radius:0;padding:4px 10px 10px;}
+#view-leagues .cf-ls-row,#view-leagues .cf-ls-colhd{grid-template-columns:minmax(0,1fr) 56px 58px;}
+#view-leagues .cf-ls-colhd>span:last-child:empty,#view-leagues .cf-ls-chevr{display:none;}
+#view-leagues .cf-ls-row{padding:9px 2px;}
+#view-leagues .cf-ls-colhd{padding:8px 2px 6px;}
+#view-leagues .cf-ls-rkname{gap:6px;}
+#view-leagues .cf-ls-rkn{width:24px;text-align:center;font:600 11px/17px var(--font-mono);color:var(--ink-500);}
+#view-leagues .cf-ls-row.is-me .cf-ls-rkn{color:var(--ink-500);}
+#view-leagues .cf-ls-rktm{font:600 13px/17px var(--font-sans);}
+#view-leagues .cf-ls-row.is-me .cf-ls-rktm{font-weight:800;}
+#view-leagues .cf-ls-team{font-size:13px;line-height:17px;}
+#view-leagues .cf-ls-proj>div{line-height:17px;}
+#view-leagues .cf-ls-scores>div{font:600 12px/17px var(--font-mono);}
+#view-leagues .cf-ls-scores>div.l{font-weight:500;}
+#view-leagues .cf-ls-row.is-me{background:rgba(87,144,192,.12);box-shadow:none;border-radius:8px;border-bottom-color:transparent;}
 #view-leagues .lv-st-colhd,#view-leagues .lv-st-row{display:grid;grid-template-columns:24px minmax(0,1fr) 42px 54px 54px;column-gap:6px;align-items:center;}
 #view-leagues .lv-st-colhd{padding:9px 2px 6px;font:600 9px/1 var(--font-sans);letter-spacing:.08em;color:var(--ink-500);border-bottom:1px solid var(--line-soft);}
 #view-leagues .lv-st-colhd span:nth-child(1){text-align:center;}
