@@ -1899,10 +1899,17 @@
                   box-shadow var(--duration-fast) var(--ease-out),
                   background var(--duration-fast) var(--ease-out);
     }
-    .score-cell.is-tappable:hover {
-      background: var(--paper);
-      box-shadow: 0 2px 8px rgba(15,23,38,.06);
-      transform: translateY(-1px);
+    /* Hover is MOUSE-ONLY (sw v440). On iOS a tap leaves :hover stuck on the
+       last-tapped tile until the next tap elsewhere, so the tile whose drawer you
+       just closed stayed restyled. It also used to paint var(--paper) -- the PAGE
+       background in dark mode -- which made that tile read darker than its
+       neighbors. Desktop hover now lifts the tile slightly lighter instead. */
+    @media (hover: hover) and (pointer: fine) {
+      .score-cell.is-tappable:hover {
+        background: color-mix(in oklab, var(--tile-bg) 92%, #fff);
+        box-shadow: 0 2px 8px rgba(0,0,0,.25);
+        transform: translateY(-1px);
+      }
     }
     .score-cell.is-tappable:focus-visible {
       outline: 2px solid var(--coral-500);
