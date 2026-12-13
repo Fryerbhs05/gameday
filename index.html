@@ -313,7 +313,7 @@
       min-height: 100vh; overflow-x: clip;
     }
     a { color: var(--navy-500); text-decoration: none; transition: color var(--duration-fast) var(--ease-out); }
-    a:hover { color: var(--coral-500); }
+    @media (hover: hover) and (pointer: fine) { a:hover { color: var(--coral-500); } }
     ::selection { background: var(--coral-200); color: var(--ink-900); }
 
     /* Shared keyboard-focus ring. :where() keeps specificity at 0 so any element
@@ -396,7 +396,7 @@
       color: var(--ink-700); cursor: pointer; flex-shrink: 0;
       transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform 80ms var(--ease-out);
     }
-    .site-header__menu-btn:hover { background: var(--paper-deep); border-color: var(--line); }
+    @media (hover: hover) and (pointer: fine) { .site-header__menu-btn:hover { background: var(--paper-deep); border-color: var(--line); } }
     .site-header__menu-btn:active { transform: scale(0.96); }
     .site-header__menu-btn svg { width: 22px; height: 22px; display: block; }
     /* Cold-visitor Sign in button — sits in the hamburger's slot when the
@@ -410,7 +410,7 @@
       font: 700 14px/1 var(--font-sans); cursor: pointer; flex-shrink: 0; white-space: nowrap;
       transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform 80ms var(--ease-out);
     }
-    .site-header__signin:hover { background: var(--navy-700); border-color: var(--navy-300); }
+    @media (hover: hover) and (pointer: fine) { .site-header__signin:hover { background: var(--navy-700); border-color: var(--navy-300); } }
     .site-header__signin:active { transform: scale(0.97); }
 
     /* ── Slide-out drawer + overlay ──────────────────────────── */
@@ -442,7 +442,7 @@
       color: var(--ink-700); cursor: pointer; flex-shrink: 0;
       transition: background var(--duration-fast) var(--ease-out);
     }
-    .menu-drawer__close:hover { background: var(--paper-deep); }
+    @media (hover: hover) and (pointer: fine) { .menu-drawer__close:hover { background: var(--paper-deep); } }
     .menu-drawer__close svg { width: 18px; height: 18px; display: block; }
     .menu-drawer__list {
       list-style: none; padding: 10px 8px; margin: 0; flex: 1; overflow-y: auto;
@@ -456,10 +456,10 @@
       background: transparent; border: 0; width: 100%; text-align: left;
       transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
     }
-    .menu-drawer__item:hover { background: var(--paper-deep); }
+    @media (hover: hover) and (pointer: fine) { .menu-drawer__item:hover { background: var(--paper-deep); } }
     .menu-drawer__item.is-active { background: color-mix(in oklab, var(--navy-700) 12%, transparent); color: var(--navy-700); border: 1px solid color-mix(in oklab, var(--navy-500) 40%, transparent); }
     .menu-drawer__item.is-disabled { opacity: 0.45; cursor: not-allowed; }
-    .menu-drawer__item.is-disabled:hover { background: transparent; }
+    @media (hover: hover) and (pointer: fine) { .menu-drawer__item.is-disabled:hover { background: transparent; } }
     .menu-drawer__badge {
       font: 500 9px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase;
       color: var(--ink-500); background: var(--paper-deep);
@@ -496,7 +496,7 @@
       border: none; border-radius: var(--radius-md); padding: 12px 20px;
       cursor: pointer; transition: background var(--duration-fast) var(--ease-out), transform 80ms var(--ease-out);
     }
-    .btn-primary:hover:not(:disabled) { background: var(--coral-400); }
+    @media (hover: hover) and (pointer: fine) { .btn-primary:hover:not(:disabled) { background: var(--coral-400); } }
     .btn-primary:active { transform: scale(0.98); }
     .btn-primary:disabled { background: var(--ink-300); cursor: not-allowed; }
     .btn-secondary {
@@ -506,7 +506,7 @@
       padding: 11px 20px; cursor: pointer;
       transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), transform 80ms var(--ease-out);
     }
-    .btn-secondary:hover { background: var(--navy-700); color: var(--paper); }
+    @media (hover: hover) and (pointer: fine) { .btn-secondary:hover { background: var(--navy-700); color: var(--paper); } }
     .btn-secondary:active { transform: scale(0.98); }
     .btn-ghost {
       background: transparent; color: var(--ink-500);
@@ -514,7 +514,7 @@
       border: none; border-radius: var(--radius-sm); padding: 8px 12px; cursor: pointer;
       transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
     }
-    .btn-ghost:hover { background: var(--paper-deep); color: var(--ink-700); }
+    @media (hover: hover) and (pointer: fine) { .btn-ghost:hover { background: var(--paper-deep); color: var(--ink-700); } }
     .btn-sm { padding: 8px 14px; font-size: 13px; }
 
     .btn-icon {
@@ -523,7 +523,7 @@
       border: 1px solid var(--line); border-radius: var(--radius-sm);
       cursor: pointer; transition: background var(--duration-fast) var(--ease-out);
     }
-    .btn-icon:hover:not(:disabled) { background: var(--paper-deep); color: var(--ink-700); }
+    @media (hover: hover) and (pointer: fine) { .btn-icon:hover:not(:disabled) { background: var(--paper-deep); color: var(--ink-700); } }
     .btn-icon:disabled { opacity: 0.3; cursor: not-allowed; }
 
     .btn-live {
@@ -537,7 +537,7 @@
                   transform var(--duration-fast) var(--ease-out),
                   box-shadow var(--duration-fast) var(--ease-out);
     }
-    .btn-live:hover { background: color-mix(in oklab, var(--cheer-soft) 70%, var(--paper)); }
+    @media (hover: hover) and (pointer: fine) { .btn-live:hover { background: color-mix(in oklab, var(--cheer-soft) 70%, var(--paper)); } }
     /* Tactile press: a 1px depression on mouse-down gives an instant "yes, I
        registered your click" cue, independent of the async fetch that follows. */
     .btn-live:active { transform: translateY(1px); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--cheer) 30%, transparent); }
@@ -614,9 +614,9 @@
     .lp-pitch-ctas .btn-hero { white-space: nowrap; }
     /* Demo button matches the Get started section's .btn-demo-panel (navy outline + arrow). */
     .btn-hero--demo { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; color: var(--ink-900); border: 1.5px solid var(--navy-700); padding: 13.5px 24px; font-weight: 600; }
-    .btn-hero--demo:hover { background: rgba(122,168,209,.1); }
+    @media (hover: hover) and (pointer: fine) { .btn-hero--demo:hover { background: rgba(122,168,209,.1); } }
     .btn-hero--demo .gs-arr { transition: transform .15s var(--ease-out); }
-    .btn-hero--demo:hover .gs-arr { transform: translateX(3px); }
+    @media (hover: hover) and (pointer: fine) { .btn-hero--demo:hover .gs-arr { transform: translateX(3px); } }
     @media (max-width: 760px) {
       .lp-pitch { padding: 26px 18px 22px; margin-top: 20px; }
       .lp-pitch-lead { font-size: 28px; }
@@ -635,7 +635,7 @@
       font: 600 14px/1 var(--font-sans); cursor: pointer; white-space: nowrap; flex-shrink: 0;
       transition: background var(--duration-fast) var(--ease-out);
     }
-    .site-header__signin-r:hover { background: rgba(122,168,209,.12); }
+    @media (hover: hover) and (pointer: fine) { .site-header__signin-r:hover { background: rgba(122,168,209,.12); } }
     body.nav-can-signin .site-header__signin-r { display: inline-flex; }
     @media (max-width: 600px) { .site-header__signin-r { height: 34px; padding: 0 12px; font-size: 13px; } }
     .lp-hero-sub {
@@ -649,12 +649,12 @@
       transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
     }
     .btn-hero--primary { background: var(--coral-500); color: #0F1B26; border: 0; padding: 15px 28px; }
-    .btn-hero--primary:hover { background: var(--coral-400); }
+    @media (hover: hover) and (pointer: fine) { .btn-hero--primary:hover { background: var(--coral-400); } }
     /* Sign in — matches the blue (left) half of the split wordmark: var(--navy-700). */
     .btn-hero--signin { background: var(--navy-700); color: #0F1B26; border: 0; padding: 15px 28px; }
-    .btn-hero--signin:hover { background: color-mix(in oklab, var(--navy-700) 85%, #fff); }
+    @media (hover: hover) and (pointer: fine) { .btn-hero--signin:hover { background: color-mix(in oklab, var(--navy-700) 85%, #fff); } }
     .btn-hero--ghost { background: transparent; color: var(--ink-900); border: 1px solid var(--line); padding: 14px 26px; }
-    .btn-hero--ghost:hover { border-color: var(--navy-700); }
+    @media (hover: hover) and (pointer: fine) { .btn-hero--ghost:hover { border-color: var(--navy-700); } }
     .lp-cta-row--secondary { margin-top: 12px; }
     /* Symmetrical primary pair: Sign in + Get started render the same width
        regardless of label length (the demo/ghost row is exempt). */
@@ -711,7 +711,7 @@
     .lp-fx-tab i::after { content: ''; position: absolute; inset: 0; background: var(--coral-500); border-radius: 2px; transform: scaleX(var(--p, 0)); transform-origin: left center; }
     .lp-fx-tab[aria-current="true"] { color: var(--ink-900); }
     .lp-fx-tab[aria-current="true"] i { background: color-mix(in oklab, var(--coral-500) 28%, var(--line)); }
-    .lp-fx-tab:hover { color: var(--ink-900); }
+    @media (hover: hover) and (pointer: fine) { .lp-fx-tab:hover { color: var(--ink-900); } }
     .lp-fx-tab:focus-visible { outline: 2px solid var(--navy-700); outline-offset: 4px; border-radius: 4px; }
     .lp-hx-phl {
       width: 100%; padding: 7px; border-radius: 26px; box-sizing: border-box;
@@ -816,7 +816,7 @@
     #get-started-section .gs-cta { width: 100%; margin-top: 24px; padding: 16px 20px; border-radius: 10px; font: 600 16px/1 var(--font-sans); letter-spacing: -0.01em; display: flex; align-items: center; justify-content: center; gap: 8px; }
     #get-started-section .gs-cta:disabled { background: var(--tile-bg); color: var(--navy-700); cursor: default; box-shadow: inset 0 0 0 1px var(--tile-line); }
     .gs-cta .gs-arr { transition: transform .15s var(--ease-out); }
-    .gs-cta:hover:not(:disabled) .gs-arr { transform: translateX(3px); }
+    @media (hover: hover) and (pointer: fine) { .gs-cta:hover:not(:disabled) .gs-arr { transform: translateX(3px); } }
 
     .lp-demo-panel {
       position: relative; overflow: hidden; box-sizing: border-box; width: 100%;
@@ -831,9 +831,9 @@
     .lp-demo-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
     .lp-demo-chips span { font: 500 12px/1 var(--font-sans); color: var(--ink-700); padding: 7px 10px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
     .btn-demo-panel { margin-top: 22px; display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 10px; background: transparent; border: 1.5px solid var(--navy-700); color: var(--ink-900); font: 600 15px/1 var(--font-sans); cursor: pointer; transition: background var(--duration-fast) var(--ease-out); }
-    .btn-demo-panel:hover { background: rgba(122,168,209,.1); }
+    @media (hover: hover) and (pointer: fine) { .btn-demo-panel:hover { background: rgba(122,168,209,.1); } }
     .btn-demo-panel .gs-arr { transition: transform .15s var(--ease-out); }
-    .btn-demo-panel:hover .gs-arr { transform: translateX(3px); }
+    @media (hover: hover) and (pointer: fine) { .btn-demo-panel:hover .gs-arr { transform: translateX(3px); } }
     .lp-demo-peek { position: relative; align-self: center; margin-top: 28px; width: 270px; flex: 1; min-height: 240px;
       -webkit-mask-image: linear-gradient(#000 55%, transparent 98%); mask-image: linear-gradient(#000 55%, transparent 98%); }
     .lp-demo-phone { position: absolute; inset: 0; border-radius: 34px 34px 0 0; padding: 9px 9px 0; background: #0b141d; border: 1px solid #2a3b4d; border-bottom: none; box-sizing: border-box; }
@@ -854,10 +854,10 @@
     }
     .lp-foot__links { display: flex; gap: 18px; }
     .lp-foot a { color: var(--ink-500); text-decoration: none; }
-    .lp-foot a:hover { color: var(--ink-700); }
+    @media (hover: hover) and (pointer: fine) { .lp-foot a:hover { color: var(--ink-700); } }
     .lp-foot__social { display: inline-flex; align-items: center; gap: 14px; margin-left: 4px; padding-left: 16px; border-left: 1px solid var(--line-soft); }
     .lp-foot__social a { display: inline-flex; align-items: center; color: var(--ink-500); line-height: 0; }
-    .lp-foot__social a:hover { color: var(--ink-700); }
+    @media (hover: hover) and (pointer: fine) { .lp-foot__social a:hover { color: var(--ink-700); } }
     .lp-foot__social svg { width: 18px; height: 18px; display: block; }
     .signin-card h3 {
       font: 700 22px/1.2 var(--font-sans); letter-spacing: -0.01em;
@@ -879,7 +879,7 @@
       padding: 12px; border-radius: var(--radius-md); cursor: pointer;
       transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
     }
-    .btn-demo-full:hover { background: var(--paper-deep); border-color: var(--ink-300); }
+    @media (hover: hover) and (pointer: fine) { .btn-demo-full:hover { background: var(--paper-deep); border-color: var(--ink-300); } }
 
     .signin-input-row { display: flex; gap: 8px; }
     .signin-input {
@@ -924,7 +924,7 @@
       cursor: pointer; color: inherit; font: inherit; text-align: center; min-width: 0;
       transition: border-color .15s var(--ease-out), background .15s var(--ease-out), transform 80ms var(--ease-out);
     }
-    .wiz-pick:hover { border-color: var(--navy-300); }
+    @media (hover: hover) and (pointer: fine) { .wiz-pick:hover { border-color: var(--navy-300); } }
     .wiz-pick:active { transform: scale(.98); }
     .wiz-pick.selected { border-color: var(--cheer); background: var(--cheer-soft); }
     .wiz-pick-logo { height: 44px; display: flex; align-items: center; justify-content: center; }
@@ -944,9 +944,10 @@
       .gs-step-hint { display: none; }
       .wiz-pick-grid { grid-template-columns: 1fr; gap: 8px; }
       /* Phones: logo sits in its own centered column OUTSIDE the dark card. */
-      .wiz-pick, .wiz-pick:hover, .wiz-pick.selected { flex-direction: row; align-items: center; gap: 12px; padding: 0; text-align: left; background: transparent; border: 0; border-radius: 0; }
+      .wiz-pick, .wiz-pick.selected { flex-direction: row; align-items: center; gap: 12px; padding: 0; text-align: left; background: transparent; border: 0; border-radius: 0; }
+@media (hover: hover) and (pointer: fine) { .wiz-pick:hover { flex-direction: row; align-items: center; gap: 12px; padding: 0; text-align: left; background: transparent; border: 0; border-radius: 0; } }
       .wiz-pick-card { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; padding: 12px 14px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; transition: border-color .15s var(--ease-out), background .15s var(--ease-out); }
-      .wiz-pick:hover .wiz-pick-card { border-color: var(--navy-300); }
+      @media (hover: hover) and (pointer: fine) { .wiz-pick:hover .wiz-pick-card { border-color: var(--navy-300); } }
       .wiz-pick.selected .wiz-pick-card { border-color: var(--cheer); background: var(--cheer-soft); }
       .wiz-pick-logo { flex: 0 0 84px; height: 40px; justify-content: center; }
       .wiz-pick-logo .plat-mark { --pm: 40px; }
@@ -975,7 +976,7 @@
     .wiz-req-summary > svg { color: var(--navy-700); }
     .wiz-req-summary b { color: var(--ink-700); font-weight: 600; }
     .wiz-req-link { color: var(--navy-700); font-weight: 600; white-space: nowrap; }
-    .wiz-req-summary:hover .wiz-req-link { text-decoration: underline; }
+    @media (hover: hover) and (pointer: fine) { .wiz-req-summary:hover .wiz-req-link { text-decoration: underline; } }
     .wiz-req[open] .wiz-req-summary { border-bottom: 1px solid var(--line-soft); }
     .wiz-req[open] .wiz-req-link::after { content: ' \2212'; }
     .wiz-req .wiz-req-body { padding: 0 14px 14px; }
@@ -1042,7 +1043,7 @@
       color: var(--ink-500); font: 400 12px/1 var(--font-sans);
       cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0;
     }
-    .btn-provider-disconnect:hover { color: var(--coral-500); }
+    @media (hover: hover) and (pointer: fine) { .btn-provider-disconnect:hover { color: var(--coral-500); } }
     /* Anchor Disconnect to the card's top-right corner instead of giving it its
        own row. Applies to every provider card (the Manage League Connections page
        AND the onboarding connect grid). The wizard renders into wiz-step-body, not
@@ -1064,7 +1065,7 @@
       font: 500 14px/1 var(--font-sans); cursor: pointer;
       transition: background var(--duration-fast) var(--ease-out);
     }
-    .btn-yahoo:hover { background: #0F2235; color: #fff; }
+    @media (hover: hover) and (pointer: fine) { .btn-yahoo:hover { background: #0F2235; color: #fff; } }
     .btn-yahoo-icon {
       display: inline-flex; align-items: center; justify-content: center;
       width: 18px; height: 18px; border-radius: var(--radius-sm);
@@ -1080,7 +1081,7 @@
       font: 500 14px/1 var(--font-sans); cursor: pointer;
       transition: background var(--duration-fast) var(--ease-out);
     }
-    .btn-espn:hover { background: #0F2235; color: #fff; }
+    @media (hover: hover) and (pointer: fine) { .btn-espn:hover { background: #0F2235; color: #fff; } }
     .btn-espn-icon {
       display: inline-flex; align-items: center; justify-content: center;
       width: 18px; height: 18px; border-radius: var(--radius-sm);
@@ -1113,7 +1114,7 @@
       color: var(--ink-500); font: 400 22px/1 var(--font-sans); cursor: pointer;
       transition: background 0.15s var(--ease-out), color 0.15s var(--ease-out);
     }
-    .espn-modal-x:hover { background: var(--paper-deep); color: var(--ink-900); }
+    @media (hover: hover) and (pointer: fine) { .espn-modal-x:hover { background: var(--paper-deep); color: var(--ink-900); } }
     .espn-modal-or { display: flex; align-items: center; gap: 14px; margin: 30px 0 22px; }
     .espn-modal-or__line { flex: 1; height: 1px; background: var(--ink-300); }
     .espn-modal-or__txt {
@@ -1141,7 +1142,7 @@
       padding: 9px 12px; font: 600 13px/1 var(--font-sans); color: var(--ink-500);
       transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
     }
-    .espn-tab:hover { color: var(--ink-700); }
+    @media (hover: hover) and (pointer: fine) { .espn-tab:hover { color: var(--ink-700); } }
     .espn-tab.is-active {
       background: var(--paper-soft); color: var(--ink-900);
       box-shadow: 0 1px 2px rgba(15, 27, 38, 0.18);
@@ -1186,7 +1187,7 @@
       font: 500 13px/1 var(--font-sans); cursor: pointer; padding: 0;
       margin: 4px 0 12px;
     }
-    .espn-help-toggle:hover { color: var(--coral-500); }
+    @media (hover: hover) and (pointer: fine) { .espn-help-toggle:hover { color: var(--coral-500); } }
     .espn-help-body {
       background: var(--paper-soft); border: 1px solid var(--line);
       border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 16px;
@@ -1244,7 +1245,7 @@
       font: 700 11px/1 var(--font-sans); letter-spacing: 0.01em; cursor: pointer; white-space: nowrap;
       transition: background 0.15s var(--ease-out);
     }
-    .espn-snippet__copy:hover { background: var(--coral-400); }
+    @media (hover: hover) and (pointer: fine) { .espn-snippet__copy:hover { background: var(--coral-400); } }
     .espn-snippet__copy.copied { background: var(--cheer); }
     .espn-snippet__after {
       font: 600 11.5px/1.5 var(--font-sans); color: var(--cheer); margin-top: 10px;
@@ -1275,7 +1276,7 @@
       font: 700 13px/1 var(--font-sans); cursor: grab; user-select: none;
       box-shadow: 0 2px 6px rgba(15, 27, 38, 0.25);
     }
-    .espn-bookmarklet:hover { background: var(--coral-400); }
+    @media (hover: hover) and (pointer: fine) { .espn-bookmarklet:hover { background: var(--coral-400); } }
     .espn-bookmarklet:active { cursor: grabbing; }
     .espn-bookmarklet__nudge {
       font: 600 11px/1.4 var(--font-sans); color: var(--coral-500);
@@ -1288,13 +1289,13 @@
       border: 1px solid var(--line); border-radius: var(--radius-md);
       padding: 10px 18px; font: 500 13px/1 var(--font-sans); cursor: pointer;
     }
-    .btn-modal-ghost:hover { background: var(--paper-deep); }
+    @media (hover: hover) and (pointer: fine) { .btn-modal-ghost:hover { background: var(--paper-deep); } }
     .btn-modal {
       background: var(--navy-700); color: var(--paper);
       border: none; border-radius: var(--radius-md);
       padding: 10px 18px; font: 500 13px/1 var(--font-sans); cursor: pointer;
     }
-    .btn-modal:hover { background: var(--navy-900); }
+    @media (hover: hover) and (pointer: fine) { .btn-modal:hover { background: var(--navy-900); } }
     .btn-modal:disabled { opacity: 0.5; cursor: not-allowed; }
     .espn-modal-error {
       color: var(--enemy); font: 400 12px/1.4 var(--font-sans);
@@ -1308,7 +1309,7 @@
       background: var(--coral-500); color: var(--paper);
       transition: background var(--duration-fast) var(--ease-out);
     }
-    #continue-btn:hover:not(:disabled) { background: var(--coral-400); }
+    @media (hover: hover) and (pointer: fine) { #continue-btn:hover:not(:disabled) { background: var(--coral-400); } }
     #continue-btn:disabled { background: var(--ink-300); cursor: not-allowed; }
 
     /* ── Scenario block ───────────────────────────────────────── */
@@ -1635,7 +1636,7 @@
       cursor: pointer;
       transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
     }
-    .pb-arrow:hover:not(:disabled) { background: var(--paper-deep); color: var(--ink-700); }
+    @media (hover: hover) and (pointer: fine) { .pb-arrow:hover:not(:disabled) { background: var(--paper-deep); color: var(--ink-700); } }
     .pb-arrow:disabled { opacity: 0.3; cursor: not-allowed; }
     .nav-ctx { font: 400 12px/1 var(--font-mono); color: var(--ink-500); }
 
@@ -1939,7 +1940,7 @@
       color: var(--ink-500); font: 500 11px/1 var(--font-mono);
       padding: 6px 10px; border-radius: 4px; flex-shrink: 0;
     }
-    .matchup-drawer__close:hover { background: var(--paper-deep); color: var(--ink-900); }
+    @media (hover: hover) and (pointer: fine) { .matchup-drawer__close:hover { background: var(--paper-deep); color: var(--ink-900); } }
     /* NARROW-PHONE FIT (2026-09-10). This band used `1fr auto 1fr`, and a grid
        item's default min-width:auto floors each side at its MIN-CONTENT width.
        The team-name label is white-space:nowrap, and overflow:hidden does NOT
@@ -2158,7 +2159,7 @@
       border-top: 1px solid var(--line);
       display: flex; align-items: center; gap: 6px;
     }
-    .matchup-drawer__toggle:hover { color: var(--ink-900); }
+    @media (hover: hover) and (pointer: fine) { .matchup-drawer__toggle:hover { color: var(--ink-900); } }
     .matchup-drawer__toggle .caret {
       display: inline-block; font: 500 10px/1 var(--font-mono);
       transition: transform var(--duration-fast) var(--ease-out);
@@ -2201,7 +2202,7 @@
       transition: opacity var(--duration-fast) var(--ease-out), transform 80ms var(--ease-out);
       letter-spacing: 0.02em; white-space: nowrap;
     }
-    .filter-pill:hover { transform: translateY(-1px); }
+    @media (hover: hover) and (pointer: fine) { .filter-pill:hover { transform: translateY(-1px); } }
     .filter-pill.all-pill { background: var(--paper); color: var(--ink-700); border-color: var(--line); }
     .filter-pill.all-pill.active { background: var(--ink-700); color: var(--paper); border-color: var(--ink-700); }
     .filter-pill.inactive { opacity: 0.32; }
@@ -2224,7 +2225,7 @@
       white-space: nowrap;
       transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
     }
-    .league-filter-btn:hover { background: color-mix(in oklab, var(--navy-300) 26%, transparent); color: var(--ink-900); }
+    @media (hover: hover) and (pointer: fine) { .league-filter-btn:hover { background: color-mix(in oklab, var(--navy-300) 26%, transparent); color: var(--ink-900); } }
     .league-filter-btn:active { background: color-mix(in oklab, var(--navy-300) 34%, transparent); }
     .league-filter-btn svg { width: 15px; height: 15px; flex: 0 0 15px; }
     /* Filters count badge retired 2026-07-19 (Matt) — the button carries no
@@ -2239,7 +2240,7 @@
       background: color-mix(in oklab, var(--coral-500) 15%, transparent);
       color: var(--ink-900);
     }
-    .league-filter-btn.is-filtering:hover { background: color-mix(in oklab, var(--coral-500) 24%, transparent); }
+    @media (hover: hover) and (pointer: fine) { .league-filter-btn.is-filtering:hover { background: color-mix(in oklab, var(--coral-500) 24%, transparent); } }
     .league-filter-btn.is-filtering svg { color: var(--coral-500); }
 
     /* "Show all leagues" reset inside the shared league section. */
@@ -2249,7 +2250,7 @@
       background: transparent; color: var(--ink-500);
       font: 500 12px/1 var(--font-sans); padding: 10px; cursor: pointer;
     }
-    .lf-showall:hover { background: var(--paper-deep); color: var(--ink-900); }
+    @media (hover: hover) and (pointer: fine) { .lf-showall:hover { background: var(--paper-deep); color: var(--ink-900); } }
 
     /* League-visibility drawer body (rendered inside BottomSheet) */
     .league-filter-sheet { padding: 4px 0 8px; }
@@ -2260,7 +2261,7 @@
       border: 0; background: transparent; color: var(--ink-500);
       font-size: 22px; line-height: 1; cursor: pointer; border-radius: var(--radius-md);
     }
-    .lf-close:hover { background: var(--paper-deep); color: var(--ink-900); }
+    @media (hover: hover) and (pointer: fine) { .lf-close:hover { background: var(--paper-deep); color: var(--ink-900); } }
     .lf-live-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 14px 4px; margin: 4px 0 6px;
@@ -2367,7 +2368,7 @@
       background: var(--enemy); color: #fff; border: none; border-radius: 8px;
       padding: 8px 13px; font: 600 12px/1 var(--font-sans); cursor: pointer; white-space: nowrap;
     }
-    #banner-espn-reconnect-btn:hover { filter: brightness(1.06); }
+    @media (hover: hover) and (pointer: fine) { #banner-espn-reconnect-btn:hover { filter: brightness(1.06); } }
 
     /* Demo exit pill — persistent "you're in demo, here's the exit" chrome.
        Lives in the sticky header's top-left slot (moved from a pinned bottom
@@ -2419,7 +2420,8 @@
       font: 600 12px/1 var(--font-sans); padding: 9px 12px; white-space: nowrap;
       transition: background 0.15s var(--ease-out);
     }
-    #demo-ribbon .dr-exit:hover, #demo-ribbon .dr-exit:active { background: #5790C0; }
+    #demo-ribbon .dr-exit:active { background: #5790C0; }
+@media (hover: hover) and (pointer: fine) { #demo-ribbon .dr-exit:hover { background: #5790C0; } }
     /* Narrow phones: shorter label + tighter pill so the centered brand keeps room. */
     #demo-ribbon .dr-exit-short { display: none; }
     @media (max-width: 640px) {
@@ -2570,7 +2572,7 @@
       transition: background 0.15s var(--ease-out), border-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
     }
     .cbmore-tile:not(.is-soon):active { transform: scale(0.97); }
-    .cbmore-tile:not(.is-soon):hover { color: var(--navy-700); border-color: color-mix(in oklab, var(--navy-500) 40%, transparent); }
+    @media (hover: hover) and (pointer: fine) { .cbmore-tile:not(.is-soon):hover { color: var(--navy-700); border-color: color-mix(in oklab, var(--navy-500) 40%, transparent); } }
     .cbmore-tile.is-soon { opacity: 0.5; cursor: default; }
     .cbmore-ico { display: flex; align-items: center; justify-content: center; width: 44px; height: 30px; }
     .cbmore-ico svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -2727,7 +2729,7 @@
     }
     .player-card[data-fresh="1"] { animation: fadeUp var(--duration-base) var(--ease-out) both; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .player-card:hover { transform: translateY(-1px); border-color: var(--ink-300); }
+    @media (hover: hover) and (pointer: fine) { .player-card:hover { transform: translateY(-1px); border-color: var(--ink-300); } }
     .column.cheer      .player-card { border-left: 3px solid var(--cheer); }
     .column.conflicted .player-card { border-left: 3px solid var(--split); }
     .column.enemy      .player-card { border-left: 3px solid var(--enemy); }
@@ -2945,7 +2947,7 @@
     .loy-win-menu { position: fixed; z-index: 9000; min-width: 210px; max-height: min(340px, 70vh); overflow-y: auto; background: #13263A; border: 1px solid var(--tile-line); border-radius: 10px; box-shadow: 0 14px 34px rgba(0,0,0,.55); padding: 5px; }
     .loy-win-menu .mh { font: 800 10px/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-500); padding: 7px 8px 5px; }
     .loy-win-menu .mi { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 14px; padding: 8px; border: 0; border-radius: 6px; background: none; font: 600 13px/1.1 var(--font-sans); color: var(--ink-900); text-align: left; cursor: pointer; }
-    .loy-win-menu .mi:hover:not([disabled]) { background: color-mix(in oklab, var(--tile-bg) 70%, transparent); }
+    @media (hover: hover) and (pointer: fine) { .loy-win-menu .mi:hover:not([disabled]) { background: color-mix(in oklab, var(--tile-bg) 70%, transparent); } }
     .loy-win-menu .mi.on { background: var(--tile-bg); box-shadow: inset 0 0 0 1px var(--navy-300); }
     .loy-win-menu .mi.on .lab::before { content: "✓ "; color: var(--navy-700); }
     .loy-win-menu .mi.dim { color: var(--ink-500); }
@@ -3091,7 +3093,7 @@
       -webkit-tap-highlight-color: transparent;
       transition: color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
     }
-    .scoreboard-share:hover { color: var(--ink-900); background: var(--line-soft); }
+    @media (hover: hover) and (pointer: fine) { .scoreboard-share:hover { color: var(--ink-900); background: var(--line-soft); } }
     .scoreboard-share:active { transform: translateY(-50%) scale(0.9); }
     .scoreboard-share svg { width: 18px; height: 18px; display: block; stroke-width: 2.75; }
     .scoreboard-share.is-busy { opacity: 0.45; pointer-events: none; }
@@ -3532,7 +3534,7 @@
       display: flex; align-items: center; justify-content: center;
       transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
     }
-    .priority-arrow-btn:hover:not(:disabled) { background: var(--coral-500); color: #fff; border-color: var(--coral-500); }
+    @media (hover: hover) and (pointer: fine) { .priority-arrow-btn:hover:not(:disabled) { background: var(--coral-500); color: #fff; border-color: var(--coral-500); } }
     .priority-arrow-btn:disabled { opacity: 0.3; cursor: not-allowed; }
     .priority-tier-select {
       flex-shrink: 0; background: var(--paper-deep); color: var(--ink-900);
@@ -3656,11 +3658,11 @@
       padding: 8px 12px; cursor: pointer;
       transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
     }
-    .btn-ghost-danger:hover { background: var(--enemy-soft, rgba(163,61,46,0.12)); color: var(--danger, #A33D2E); }
+    @media (hover: hover) and (pointer: fine) { .btn-ghost-danger:hover { background: var(--enemy-soft, rgba(163,61,46,0.12)); color: var(--danger, #A33D2E); } }
     /* Account view — "Delete account" is a plain, sign-out-look row (no red).
        Selecting it opens a dedicated page; the red button only lives there. */
     .settings-row--link { cursor: pointer; }
-    .settings-row--link:hover .settings-row-title { text-decoration: underline; }
+    @media (hover: hover) and (pointer: fine) { .settings-row--link:hover .settings-row-title { text-decoration: underline; } }
     .settings-row-chevron { font: 600 18px/1 var(--font-sans); color: var(--ink-500); flex-shrink: 0; padding: 0 4px; }
     /* Category groups (sw v384) — Account + Settings. Same uppercase label as
        Manage League Connections' "Platform Connections" header. */
@@ -3688,7 +3690,7 @@
       border: 1px solid var(--line); background: none; color: var(--ink-700);
       font: 500 12px/1 var(--font-sans); padding: 8px 11px; border-radius: var(--radius-pill); cursor: pointer;
     }
-    .set-chip:hover { border-color: var(--navy-300); color: var(--ink-900); }
+    @media (hover: hover) and (pointer: fine) { .set-chip:hover { border-color: var(--navy-300); color: var(--ink-900); } }
     .set-chip:disabled { cursor: default; opacity: .7; }
     .settings-status {
       font: 400 11px/1.3 var(--font-mono); color: var(--ink-500);
@@ -3730,7 +3732,7 @@
     .exp-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; font: 500 12px/1 var(--font-sans); background: var(--paper); }
     .exp-toggle button { background: transparent; border: 0; padding: 9px 14px; color: var(--ink-500); cursor: pointer; font: 500 12px/1 var(--font-sans); transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
     .exp-toggle button + button { border-left: 1px solid var(--line); }
-    .exp-toggle button:hover:not(.active):not(:disabled) { background: var(--paper-deep); }
+    @media (hover: hover) and (pointer: fine) { .exp-toggle button:hover:not(.active):not(:disabled) { background: var(--paper-deep); } }
     .exp-toggle button.active { color: var(--paper); background: var(--ink-900); }
     .exp-toggle.mode-positive button.active { background: var(--side-me); }
     .exp-toggle.mode-negative button.active { background: var(--side-opp); color: var(--paper-soft); }
@@ -3750,16 +3752,16 @@
     .exp-settings__head { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
     .exp-settings__title { font: 600 16px/1.2 var(--font-sans); color: var(--ink-900); margin: 0; letter-spacing: -0.01em; }
     .exp-settings__close { background: transparent; border: 0; padding: 6px 8px; color: var(--ink-500); cursor: pointer; font: 500 14px/1 var(--font-mono); border-radius: var(--radius-sm); }
-    .exp-settings__close:hover { color: var(--ink-900); background: var(--paper-deep); }
+    @media (hover: hover) and (pointer: fine) { .exp-settings__close:hover { color: var(--ink-900); background: var(--paper-deep); } }
     .exp-settings__section { margin-bottom: 16px; }
     .exp-settings__label { font: 500 10px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-500); margin: 0 0 8px; }
     .exp-settings__section .exp-toggle { display: flex; width: 100%; }
     .exp-settings__section .exp-toggle button { flex: 1 1 0; padding: 12px 14px; font-size: 13px; }
     .exp-settings__footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 2px 4px; border-top: 1px solid var(--line); margin-top: 6px; }
     .exp-settings__reset { background: transparent; border: 0; color: var(--ink-500); font: 500 12px/1 var(--font-sans); cursor: pointer; padding: 8px 4px; }
-    .exp-settings__reset:hover { color: var(--ink-900); text-decoration: underline; }
+    @media (hover: hover) and (pointer: fine) { .exp-settings__reset:hover { color: var(--ink-900); text-decoration: underline; } }
     .exp-settings__done { background: var(--ink-900); color: var(--paper); border: 0; padding: 10px 20px; border-radius: var(--radius-md); font: 500 13px/1 var(--font-sans); cursor: pointer; }
-    .exp-settings__done:hover { background: var(--ink-700); }
+    @media (hover: hover) and (pointer: fine) { .exp-settings__done:hover { background: var(--ink-700); } }
 
     /* Position pills — deliberately NOT in the Filters sheet; they ride the
        shared period bar's seg row, which supplies the frame. Horizontal scroll
@@ -3772,7 +3774,7 @@
     /* In the Filters sheet the position pills wrap to fit instead of scrolling. */
     .exp-filters--sheet { flex-wrap: wrap; overflow: visible; }
     .exp-filter-pill { flex: 0 0 auto; font: 500 12px/1 var(--font-sans); padding: 8px 14px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: var(--paper); color: var(--ink-500); cursor: pointer; transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out); }
-    .exp-filter-pill:hover:not(.active) { background: var(--paper-deep); }
+    @media (hover: hover) and (pointer: fine) { .exp-filter-pill:hover:not(.active) { background: var(--paper-deep); } }
     .exp-filter-pill.active { background: var(--ink-900); color: var(--paper); border-color: var(--ink-900); }
     /* Active pill tracks the mode so it agrees with the bar's mode switch. */
     .exp-filters.mode-positive .exp-filter-pill.active { background: var(--side-me); border-color: var(--side-me); color: var(--paper); }
@@ -3803,7 +3805,7 @@
     .exp-empty h3 { font: 600 18px/1.2 var(--font-sans); color: var(--ink-900); margin: 0 0 10px; }
     .exp-empty p { font: 400 14px/1.5 var(--font-sans); color: var(--ink-500); margin: 0 0 18px; }
     .exp-empty button { background: var(--coral-500); color: var(--paper); border: 0; border-radius: var(--radius-md); padding: 10px 22px; font: 500 14px/1 var(--font-sans); cursor: pointer; transition: background var(--duration-fast) var(--ease-out); }
-    .exp-empty button:hover { background: var(--coral-400); }
+    @media (hover: hover) and (pointer: fine) { .exp-empty button:hover { background: var(--coral-400); } }
 
     /* ── Exposure tooltip (Option A) ─────────────────────────── */
     .exp-tooltip {
@@ -3836,7 +3838,7 @@
     /* ── Exposure drawer (Option C) ──────────────────────────── */
     /* Heatmap is a visual-only surface — no cursor, no hover, no active state. */
     .exp-list__row { cursor: pointer; transition: background var(--duration-fast) var(--ease-out); border-radius: 4px; }
-    .exp-list__row:hover { background: var(--paper-deep); padding-left: 6px; padding-right: 6px; }
+    @media (hover: hover) and (pointer: fine) { .exp-list__row:hover { background: var(--paper-deep); padding-left: 6px; padding-right: 6px; } }
     .exp-list__row.is-active { background: var(--paper-deep); padding-left: 6px; padding-right: 6px; }
 
     /* ── Player box-score drawer (opens from a .player-card tap) ──────────
@@ -3886,7 +3888,7 @@
       color: var(--ink-500); font: 500 11px/1 var(--font-mono);
       padding: 6px 8px; border-radius: var(--radius-sm); flex-shrink: 0; align-self: flex-start;
     }
-    .pd__close:hover { background: var(--paper-deep); color: var(--ink-900); }
+    @media (hover: hover) and (pointer: fine) { .pd__close:hover { background: var(--paper-deep); color: var(--ink-900); } }
     .pd__status {
       display: flex; align-items: center; gap: 7px; padding: 9px 12px; margin-bottom: 16px;
       background: var(--paper-soft); border: 1px solid var(--line-soft); border-radius: var(--radius-md);
@@ -4128,7 +4130,7 @@
     .exp-drawer__name { font: 500 16px/1.1 var(--font-sans); margin: 0 0 4px; color: var(--ink-900); }
     .exp-drawer__pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .exp-drawer__close { margin-left: auto; background: transparent; border: 0; cursor: pointer; color: var(--ink-500); font: 500 11px/1 var(--font-mono); padding: 6px 10px; border-radius: 4px; }
-    .exp-drawer__close:hover { background: var(--paper-deep); color: var(--ink-900); }
+    @media (hover: hover) and (pointer: fine) { .exp-drawer__close:hover { background: var(--paper-deep); color: var(--ink-900); } }
 
     .exp-drawer__summary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px; }
     .exp-drawer__stat { background: var(--paper); border-radius: 6px; padding: 10px 12px; }
@@ -4155,8 +4157,8 @@
     .exp-drawer__lg-row.is-muted .exp-pill--rank { background: transparent; border: 1px dashed var(--line); }
     /* Team drawer — player rows are interactive (drill into the player's drawer). */
     .exp-drawer__team-player { cursor: pointer; border-radius: 4px; transition: background var(--duration-fast) var(--ease-out); }
-    .exp-drawer__team-player:hover,
     .exp-drawer__team-player:focus-visible { background: var(--paper-deep); outline: none; }
+@media (hover: hover) and (pointer: fine) { .exp-drawer__team-player:hover { background: var(--paper-deep); outline: none; } }
     .exp-drawer__team-player-sub { display: block; font: 400 11px/1.3 var(--font-sans); color: var(--ink-500); margin-top: 2px; white-space: nowrap; }
     .exp-drawer__empty { font: 400 13px/1.4 var(--font-sans); color: var(--ink-500); padding: 16px 0 4px; margin: 0; }
 
@@ -4167,7 +4169,7 @@
       background: transparent; border-left: 0; border-right: 0; border-bottom: 0;
       width: 100%; text-align: left;
     }
-    .exp-drawer__toggle:hover { color: var(--ink-900); }
+    @media (hover: hover) and (pointer: fine) { .exp-drawer__toggle:hover { color: var(--ink-900); } }
     .exp-drawer__toggle .caret { display: inline-block; font: 500 10px/1 var(--font-mono); transition: transform var(--duration-fast) var(--ease-out); }
     .exp-drawer__toggle.is-open .caret { transform: rotate(90deg); }
     .exp-drawer__not-rostered { display: none; }
@@ -4204,7 +4206,7 @@
       border-radius: var(--radius-lg); padding: 10px 12px;
     }
     .wp-head__controls .pb-arrow { border-color: var(--surf-border-strong); color: var(--surf-muted); }
-    .wp-head__controls .pb-arrow:hover:not(:disabled) { background: rgba(255,255,255,0.05); color: var(--surf-text); }
+    @media (hover: hover) and (pointer: fine) { .wp-head__controls .pb-arrow:hover:not(:disabled) { background: rgba(255,255,255,0.05); color: var(--surf-text); } }
     .wp-head__controls .pb-period { border-color: var(--surf-border-strong); }
     .wp-head__controls .pb-period select.week-select { color: var(--surf-text); }
     .wp-head__controls .pb-period select.season-select { border-left-color: var(--surf-border-strong); }
@@ -4215,14 +4217,14 @@
     .wp-view-toggle { display: inline-flex; border: 1px solid var(--surf-border); border-radius: var(--radius-md); overflow: hidden; font: 500 12px/1 var(--font-sans); background: var(--surf-panel); }
     .wp-view-toggle button { background: transparent; border: 0; padding: 8px 12px; color: var(--surf-muted); cursor: pointer; font: 500 12px/1 var(--font-sans); transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
     .wp-view-toggle button + button { border-left: 1px solid var(--surf-border); }
-    .wp-view-toggle button:hover:not(.active) { background: var(--surf-border); color: var(--surf-text); }
+    @media (hover: hover) and (pointer: fine) { .wp-view-toggle button:hover:not(.active) { background: var(--surf-border); color: var(--surf-text); } }
     .wp-view-toggle button.active { color: var(--surf-text); background: var(--surf-border); }
     .wp-view-toggle[data-view="cheer"] button.active { background: #3D8B5C; }
     .wp-view-toggle[data-view="hate"] button.active { background: #A33D2E; }
     .wp-bench-toggle { display: inline-flex; border: 1px solid var(--surf-border); border-radius: var(--radius-md); overflow: hidden; font: 500 12px/1 var(--font-sans); background: var(--surf-panel); }
     .wp-bench-toggle button { background: transparent; border: 0; padding: 8px 11px; color: var(--surf-muted); cursor: pointer; font: 500 11px/1 var(--font-sans); }
     .wp-bench-toggle button + button { border-left: 1px solid var(--surf-border); }
-    .wp-bench-toggle button:hover:not(.active) { background: var(--surf-border); color: var(--surf-text); }
+    @media (hover: hover) and (pointer: fine) { .wp-bench-toggle button:hover:not(.active) { background: var(--surf-border); color: var(--surf-text); } }
     .wp-bench-toggle button.active { color: var(--surf-text); background: var(--surf-border); }
     /* Slot panels — TRANSPARENT (no card fill, no border). The slot header
        sits as text on the navy page; the spotlight + strip are the only
@@ -4233,7 +4235,7 @@
     .wp-slot { margin: 0 0 10px; background: var(--surf-bg); border: 1px solid var(--surf-border); border-radius: var(--radius-md); overflow: hidden; }
     .wp-slot__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; cursor: pointer; user-select: none; background: transparent; border-bottom: 1px solid var(--surf-border); }
     .wp-slot.is-collapsed .wp-slot__head { border-bottom-color: transparent; }
-    .wp-slot__head:hover { background: rgba(255,255,255,0.02); }
+    @media (hover: hover) and (pointer: fine) { .wp-slot__head:hover { background: rgba(255,255,255,0.02); } }
     /* Slot title is SANS (not mono) on purpose: the page is dense with mono
        metadata (.wpc__when, .wpc__tier, .wp-slot__meta) and a mono header read
        as one more data label instead of a section head. Inter 800/15px sits
@@ -4248,7 +4250,7 @@
     .wp-slot__empty { padding: 8px 4px; font: 400 12px/1.4 var(--font-sans); color: var(--surf-muted); text-align: center; }
     /* Game cards — navy panel, cream text, white player-count chip with coral text. */
     .wp-game { border: 1px solid var(--surf-border); border-radius: var(--radius-md); background: var(--surf-panel); padding: 12px 14px; transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out); }
-    .wp-game:hover { background: var(--surf-border); border-color: var(--surf-border-strong); }
+    @media (hover: hover) and (pointer: fine) { .wp-game:hover { background: var(--surf-border); border-color: var(--surf-border-strong); } }
     .wp-game--zero { opacity: 0.55; }
     .wp-game__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
     .wp-game__matchup { font: 700 14px/1.2 var(--font-sans); color: var(--surf-text); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
@@ -4288,7 +4290,7 @@
       padding: 8px 12px 8px 15px; background: linear-gradient(160deg, var(--surf-panel), var(--surf-panel-2));
       border: 1px solid var(--surf-border); border-radius: 10px; cursor: pointer; font-family: var(--font-sans);
       transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out); }
-    .wpc:hover { background: var(--surf-border); border-color: var(--surf-border-strong); }
+    @media (hover: hover) and (pointer: fine) { .wpc:hover { background: var(--surf-border); border-color: var(--surf-border-strong); } }
     .wpc:focus-visible { outline: 2px solid var(--accent, #7AA8D1); outline-offset: 2px; }
     .wpc::before { content: ''; position: absolute; left: 0; top: 7px; bottom: 7px; width: 3px; border-radius: 0 2px 2px 0; background: var(--accent, #46586b); }
     .wpc.zero { opacity: 0.5; }
@@ -4326,7 +4328,7 @@
     .wp-mustwatch-toggle { display: inline-flex; border: 1px solid var(--surf-border); border-radius: var(--radius-md); overflow: hidden; font: 500 12px/1 var(--font-sans); background: var(--surf-panel); }
     .wp-mustwatch-toggle button { background: transparent; border: 0; padding: 8px 11px; color: var(--surf-muted); cursor: pointer; font: 500 11px/1 var(--font-sans); display: inline-flex; align-items: center; gap: 6px; transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
     .wp-mustwatch-toggle button + button { border-left: 1px solid var(--surf-border); }
-    .wp-mustwatch-toggle button:hover:not(.active) { background: var(--surf-border); color: var(--surf-text); }
+    @media (hover: hover) and (pointer: fine) { .wp-mustwatch-toggle button:hover:not(.active) { background: var(--surf-border); color: var(--surf-text); } }
     .wp-mustwatch-toggle button.active { color: var(--surf-text); background: var(--surf-coral); }
     .wp-mw-count { font: 500 9px/1 var(--font-mono); background: rgba(255,255,255,0.10); color: var(--surf-text); padding: 3px 5px; border-radius: 999px; letter-spacing: .04em; }
     .wp-mustwatch-toggle button.active .wp-mw-count { background: rgba(255,255,255,0.22); color: var(--surf-text); }
@@ -4352,7 +4354,7 @@
       padding: 0 16px; min-height: 44px; cursor: pointer; white-space: nowrap;
       transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
     }
-    .wp-settings-btn:hover { background: color-mix(in oklab, var(--navy-300) 26%, transparent); color: var(--surf-text); }
+    @media (hover: hover) and (pointer: fine) { .wp-settings-btn:hover { background: color-mix(in oklab, var(--navy-300) 26%, transparent); color: var(--surf-text); } }
     .wp-settings-btn:active { background: color-mix(in oklab, var(--navy-300) 34%, transparent); }
     .wp-settings-btn svg { width: 15px; height: 15px; flex: 0 0 15px; }
 
@@ -4365,7 +4367,7 @@
     .wp-settings__head { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
     .wp-settings__title { font: 700 16px/1.2 var(--font-sans); color: var(--ink-900); margin: 0; letter-spacing: -0.01em; }
     .wp-settings__close { background: transparent; border: 0; padding: 6px 8px; color: var(--ink-500); cursor: pointer; font: 500 14px/1 var(--font-mono); border-radius: var(--radius-sm); }
-    .wp-settings__close:hover { color: var(--ink-900); background: var(--paper-deep); }
+    @media (hover: hover) and (pointer: fine) { .wp-settings__close:hover { color: var(--ink-900); background: var(--paper-deep); } }
     .wp-settings__section { margin-bottom: 16px; }
     .wp-settings__label { font: 500 10px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-500); margin: 0 0 8px; }
     /* Override the navy toggle chrome from the inline header — inside the
@@ -4388,11 +4390,11 @@
     .wp-settings__section .wp-mustwatch-toggle button + button {
       border-left: 1px solid var(--line);
     }
-    .wp-settings__section .wp-view-toggle button:hover:not(.active),
+    @media (hover: hover) and (pointer: fine) { .wp-settings__section .wp-view-toggle button:hover:not(.active),
     .wp-settings__section .wp-bench-toggle button:hover:not(.active),
     .wp-settings__section .wp-mustwatch-toggle button:hover:not(.active) {
       background: var(--paper-deep); color: var(--ink-900);
-    }
+    } }
     /* Active state matches the Must Watch / All games coral (Matt, 2026-09-23)
        — ink-900 read as white in dark mode. Cheer/Hate still override below. */
     .wp-settings__section .wp-view-toggle button.active,
@@ -4415,9 +4417,9 @@
     }
     .wp-settings__footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 2px 4px; border-top: 1px solid var(--line); margin-top: 6px; }
     .wp-settings__reset { background: transparent; border: 0; color: var(--ink-500); font: 500 12px/1 var(--font-sans); cursor: pointer; padding: 8px 4px; }
-    .wp-settings__reset:hover { color: var(--ink-900); text-decoration: underline; }
+    @media (hover: hover) and (pointer: fine) { .wp-settings__reset:hover { color: var(--ink-900); text-decoration: underline; } }
     .wp-settings__done { background: var(--ink-900); color: var(--paper); border: 0; padding: 10px 20px; border-radius: var(--radius-md); font: 500 13px/1 var(--font-sans); cursor: pointer; }
-    .wp-settings__done:hover { background: var(--ink-700); }
+    @media (hover: hover) and (pointer: fine) { .wp-settings__done:hover { background: var(--ink-700); } }
 
     /* ── Slot head (spotlight + strip variant) ────────────────── */
     .wp-slot__crown { display: inline-block; width: 7px; height: 7px; background: var(--coral-500); border-radius: 50%; margin-right: 7px; vertical-align: middle; }
@@ -4434,7 +4436,7 @@
       margin: 0 0 6px;
       transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
     }
-    .wp-spotlight:hover { background: var(--surf-border); border-color: var(--surf-border-strong); }
+    @media (hover: hover) and (pointer: fine) { .wp-spotlight:hover { background: var(--surf-border); border-color: var(--surf-border-strong); } }
     .wp-spotlight__body { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .wp-spotlight__main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
     .wp-spotlight__match { font: 700 15px/1.1 var(--font-sans); margin: 0; letter-spacing: -0.02em; color: inherit; }
@@ -4470,7 +4472,7 @@
        was removed 2026-07-24 as redundant). */
     /* Coral frame on the card — navy interior kept, coral border + soft glow. */
     .wp-spotlight--gotw { border-color: var(--surf-coral); box-shadow: 0 0 0 1px var(--surf-coral), 0 8px 24px -16px rgba(216,90,48,0.55); }
-    .wp-spotlight--gotw:hover { border-color: var(--surf-coral-bright); box-shadow: 0 0 0 1px var(--surf-coral-bright), 0 8px 24px -14px rgba(216,90,48,0.55); }
+    @media (hover: hover) and (pointer: fine) { .wp-spotlight--gotw:hover { border-color: var(--surf-coral-bright); box-shadow: 0 0 0 1px var(--surf-coral-bright), 0 8px 24px -14px rgba(216,90,48,0.55); } }
     /* Inline GotW chip — solid coral, bold cream type, always one line.
        align-self:stretch makes it fill the card's existing height (no extra
        vertical padding) so it never makes the card taller. white-space:nowrap
@@ -4509,9 +4511,9 @@
       text-align: left;
     }
     .wp-strip__row:last-child { border-bottom: 0; }
-    .wp-strip__row:hover { background: var(--surf-border); }
+    @media (hover: hover) and (pointer: fine) { .wp-strip__row:hover { background: var(--surf-border); } }
     .wp-strip__row--zero { opacity: 0.55; cursor: default; }
-    .wp-strip__row--zero:hover { background: var(--surf-panel); }
+    @media (hover: hover) and (pointer: fine) { .wp-strip__row--zero:hover { background: var(--surf-panel); } }
     .wp-strip__rank { font: 500 11px/1 var(--font-mono); color: var(--surf-muted); letter-spacing: -0.02em; }
     .wp-strip__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
     .wp-strip__match { font: 700 12px/1.2 var(--font-sans); color: var(--surf-text); letter-spacing: -0.01em; }
@@ -4553,13 +4555,13 @@
     .wp-drawer__title { font: 700 16px/1.2 var(--font-sans); margin: 0; color: var(--ink-900); flex: 1; }
     .wp-drawer__subtitle { font: 400 12px/1.3 var(--font-sans); color: var(--ink-500); margin: 2px 0 0; }
     .wp-drawer__close { background: transparent; border: 0; padding: 6px 10px; color: var(--ink-500); cursor: pointer; font: 500 12px/1 var(--font-sans); border-radius: 6px; }
-    .wp-drawer__close:hover { background: var(--paper-deep); color: var(--ink-900); }
+    @media (hover: hover) and (pointer: fine) { .wp-drawer__close:hover { background: var(--paper-deep); color: var(--ink-900); } }
     .wp-drawer__section { margin-bottom: 14px; }
     .wp-drawer__section-h { font: 500 11px/1.2 var(--font-mono); text-transform: uppercase; color: var(--ink-500); letter-spacing: .05em; margin: 0 0 8px; }
     .wp-drawer__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
     .wp-drawer__row:last-child { border-bottom: 0; }
     .wp-drawer__row--game { flex-direction: column; align-items: stretch; gap: 4px; cursor: pointer; }
-    .wp-drawer__row--game:hover { background: rgba(15,34,53,0.04); }
+    @media (hover: hover) and (pointer: fine) { .wp-drawer__row--game:hover { background: rgba(15,34,53,0.04); } }
     .wp-drawer__row--game .wp-pill { align-self: flex-start; }
     .wp-drawer__leagues { font: 500 10px/1.35 var(--font-mono); color: var(--ink-500); letter-spacing: .02em; }
     .wp-drawer__score { font: 500 11px/1 var(--font-mono); color: var(--ink-700); letter-spacing: .04em; }
@@ -4607,7 +4609,7 @@
     .wp-ownership tbody tr { border-bottom: 1px solid var(--line-soft); }
     .wp-ownership tbody tr:last-child { border-bottom: 0; }
     .wp-ownership__player-row { cursor: pointer; transition: background var(--duration-fast) var(--ease-out); }
-    .wp-ownership__player-row:hover { background: var(--paper-deep); }
+    @media (hover: hover) and (pointer: fine) { .wp-ownership__player-row:hover { background: var(--paper-deep); } }
     .wp-ownership__pos {
       font: 500 10px/1 var(--font-mono); color: var(--ink-500);
       letter-spacing: .04em; margin-left: 6px;
@@ -4714,7 +4716,7 @@
     background:transparent; color:var(--surf-muted,#A8B5C2); line-height:1;
     font-size:16px; display:flex; align-items:center; justify-content:center;
   }
-  #cf-yahoo-outage .cf-outage-close:hover{ color:var(--surf-text,#F5EFE4); background:rgba(255,255,255,.06); }
+  @media (hover: hover) and (pointer: fine) { #cf-yahoo-outage .cf-outage-close:hover { color:var(--surf-text,#F5EFE4); background:rgba(255,255,255,.06); } }
   body.cf-outage-on{ padding-top:var(--cf-outage-h,44px); }
   body.cf-outage-on .site-header{ top:var(--cf-outage-h,44px); }
 </style>
@@ -5069,7 +5071,7 @@
   }
   .cfrail-tab span { font: 700 9px/1 var(--font-sans); letter-spacing: 0.035em; text-transform: uppercase; white-space: nowrap; }
   .cfrail-tab svg { width: 23px; height: 23px; display: block; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .cfrail-tab:hover { color: var(--ink-700); background: var(--tile-bg); }
+  @media (hover: hover) and (pointer: fine) { .cfrail-tab:hover { color: var(--ink-700); background: var(--tile-bg); } }
   .cfrail-tab.is-on { color: var(--navy-700); background: var(--tile-bg); }
   .cfrail-tab.is-on::before {
     content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px;
@@ -5385,7 +5387,7 @@
     color: var(--ink-700); text-decoration: none;
     transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
   }
-  .cfblog-btn:hover { background: var(--tile-bg); }
+  @media (hover: hover) and (pointer: fine) { .cfblog-btn:hover { background: var(--tile-bg); } }
   .cfblog-btn:active { transform: scale(0.96); }
   .cfblog-btn svg { width: 21px; height: 21px; display: block; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .cfblog-btn--back { font: 700 13px/1 var(--font-sans); color: var(--navy-700); padding-right: 10px; }
@@ -17085,7 +17087,7 @@ try{localStorage.removeItem('conflicted_experiment');localStorage.removeItem('co
 .score-cell .mm-chip{display:block;width:100%;margin-top:7px;padding:6px 4px;border-radius:var(--radius-pill);border:1px solid var(--navy-300);background:var(--paper-deep);color:var(--navy-700);font:700 9.5px/1.1 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .score-cell.mm-has-chip .score-cell__state{display:none}
 .mm-add-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;border:1.5px dashed var(--tile-line);border-radius:var(--radius-lg);padding:12px;text-align:center;color:var(--ink-700);background:none;cursor:pointer;font:inherit;transition:border-color var(--duration-fast) var(--ease-out),background var(--duration-fast) var(--ease-out)}
-.mm-add-tile:hover,.mm-add-bar:hover{border-color:var(--navy-300);background:color-mix(in oklab,var(--tile-bg) 40%,transparent)}
+@media (hover: hover) and (pointer: fine) { .mm-add-tile:hover,.mm-add-bar:hover {border-color:var(--navy-300);background:color-mix(in oklab,var(--tile-bg) 40%,transparent)} }
 .mm-add-ic{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--navy-300);color:var(--navy-700);display:flex;align-items:center;justify-content:center;font:500 20px/1 var(--font-sans);flex:0 0 auto}
 .mm-add-tile b{font:700 13px/1.2 var(--font-sans);color:var(--ink-900)}
 .mm-add-tile small{font:500 10.5px/1.3 var(--font-sans);color:var(--ink-500)}
@@ -17942,7 +17944,7 @@ try{
 .pk-list{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
 @media (max-width:480px){.pk-list{gap:8px}}
 .pk-card{display:block;width:min(100%,var(--pk-w,420px));text-align:left;background:var(--tile-bg);border:1px solid var(--tile-line);border-radius:var(--radius-lg);padding:11px 12px 10px;position:relative;margin:0;cursor:pointer;transition:background var(--duration-fast) var(--ease-out)}
-.pk-card:hover{background:var(--paper)}
+@media (hover: hover) and (pointer: fine) { .pk-card:hover {background:color-mix(in oklab,var(--tile-bg) 92%,#fff)} }
 .pk-card[data-st=live]{border-top:3px solid var(--live-ice)}
 .pk-card[data-st=final]{border-top:3px solid var(--neutral)}
 .pk-top{display:flex;align-items:center;gap:7px;min-width:0}
@@ -17975,7 +17977,7 @@ try{
 
 /* ── Wizard additions ── */
 .pkw-type{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:14px 12px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper-deep);color:inherit;font:inherit;cursor:pointer}
-.pkw-type:hover{border-color:var(--navy-300)}
+@media (hover: hover) and (pointer: fine) { .pkw-type:hover {border-color:var(--navy-300)} }
 .pkw-type .ic{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--navy-300);color:var(--navy-700);display:flex;align-items:center;justify-content:center}
 .pkw-type b{display:block;font:700 15px/1.2 var(--font-sans);color:var(--ink-900)}
 .pkw-type small{display:block;font:500 12px/1.4 var(--font-sans);color:var(--ink-500);margin-top:3px}
@@ -27132,7 +27134,7 @@ if(typeof window.cfRegisterView==='function'){
       border:none;cursor:pointer;border-radius:12px;background:#2B6FA8;color:var(--ldr-cream);
       font:700 15px/1 var(--font-sans),'Inter',sans-serif;box-shadow:0 8px 20px -10px rgba(43,111,168,.8);
       transition:background .15s,transform .1s;}
-    .ldr-nudge-btn:hover{background:#3580BF;}
+    @media (hover: hover) and (pointer: fine) { .ldr-nudge-btn:hover {background:#3580BF;} }
     .ldr-nudge-btn:active{transform:scale(.985);}
     .ldr-nudge-btn:focus-visible{outline:2px solid var(--ldr-blue);outline-offset:3px;}
     .ldr-nudge-btn[disabled]{cursor:default;}
@@ -28511,7 +28513,7 @@ if(typeof window.cfRegisterView==='function'){
       +'.cf-ls-colhd>span{text-align:right;}'
       +'.cf-ls-row:last-child{border-bottom:0;}'
       +'.cf-ls-row.is-tap{cursor:pointer;border-radius:8px;}'
-      +'.cf-ls-row.is-tap:hover{background:rgba(255,255,255,0.03);}'
+      +'@media (hover:hover) and (pointer:fine){.cf-ls-row.is-tap:hover{background:rgba(255,255,255,0.03);}}'
       +'.cf-ls-row.is-tap:focus-visible{outline:2px solid var(--navy-500,#2B6FA8);outline-offset:-2px;border-radius:8px;}'
       +'.cf-ls-teams{flex:1 1 auto;min-width:0;}'
       +'.cf-ls-team{font:700 12px/16px var(--font-sans,Inter,sans-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-900,#F5EFE4);}'
@@ -28537,7 +28539,7 @@ if(typeof window.cfRegisterView==='function'){
       +'.cf-ls-sort.on .cf-ls-caret{opacity:1;}'
       +'.cf-ls-sort:focus-visible{outline:2px solid var(--navy-500,#5790C0);outline-offset:2px;border-radius:4px;}'
       +'.cf-ls-row.is-me{background:color-mix(in oklab,var(--navy-300,#2B6FA8) 18%,transparent);box-shadow:inset 2px 0 0 var(--navy-500,#5790C0);border-radius:6px;}'
-      +'.cf-ls-row.is-me.is-tap:hover{background:color-mix(in oklab,var(--navy-300,#2B6FA8) 24%,transparent);}'
+      +'@media (hover:hover) and (pointer:fine){.cf-ls-row.is-me.is-tap:hover{background:color-mix(in oklab,var(--navy-300,#2B6FA8) 24%,transparent);}}'
       +'.cf-ls-rkname{display:flex;align-items:center;gap:6px;min-width:0;}'
       +'.cf-ls-rkn{flex:none;width:18px;font:600 10.5px/16px var(--font-mono,\'Chivo Mono\',monospace);color:var(--ink-500,#9E988A);}'
       +'.cf-ls-row.is-me .cf-ls-rkn{color:var(--navy-700,#7AA8D1);}'
@@ -28610,7 +28612,7 @@ if(typeof window.cfRegisterView==='function'){
     border:none;cursor:pointer;border-radius:12px;background:#2B6FA8;color:#F5EFE4;
     font:700 15px/1 var(--font-sans),'Inter',sans-serif;box-shadow:0 8px 20px -10px rgba(43,111,168,.8);
     transition:background .15s,transform .1s;}
-  .cfd-nudge-btn:hover{background:#3580BF;}
+  @media (hover: hover) and (pointer: fine) { .cfd-nudge-btn:hover {background:#3580BF;} }
   .cfd-nudge-btn:active{transform:scale(.985);}
   .cfd-nudge-btn:focus-visible{outline:2px solid #7AA8D1;outline-offset:3px;}
   .cfd-nudge-btn[disabled]{cursor:default;}
@@ -28672,7 +28674,7 @@ if(typeof window.cfRegisterView==='function'){
 #view-leagues .lv-row{display:grid;grid-template-columns:18px minmax(0,1fr) 86px;column-gap:8px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line-soft);}
 #view-leagues .lv-row:last-child{border-bottom:0;}
 #view-leagues .lv-row.is-tap{cursor:pointer;border-radius:8px;}
-#view-leagues .lv-row.is-tap:hover{background:rgba(255,255,255,.03);}
+@media (hover: hover) and (pointer: fine) { #view-leagues .lv-row.is-tap:hover {background:rgba(255,255,255,.03);} }
 #view-leagues .lv-row.is-me{background:rgba(87,144,192,.12);border-radius:8px;border-bottom-color:transparent;}
 #view-leagues .lv-rk{font:600 11px/1 var(--font-mono);color:var(--ink-500);text-align:center;}
 #view-leagues .lv-nm{font:600 13px/17px var(--font-sans);color:var(--ink-700);white-space:nowrap;display:flex;align-items:baseline;gap:5px;min-width:0;}
@@ -29729,7 +29731,8 @@ body.cf-maniac-lock{overflow:hidden}
 #cfm .cfm-demo-exit{display:none}
 body.demo-active #cfm .cfm-kick{display:none}
 body.demo-active #cfm button.cfm-demo-exit{display:inline-flex;align-items:center;flex:none;background:#7AA8D1;color:var(--surf-panel-2);border:0;border-radius:var(--radius-md);cursor:pointer;font:600 12px/1 var(--font-sans);padding:9px 12px;white-space:nowrap;transition:background .15s var(--ease-out)}
-body.demo-active #cfm button.cfm-demo-exit:hover,body.demo-active #cfm button.cfm-demo-exit:active{background:#5790C0}
+body.demo-active #cfm button.cfm-demo-exit:active {background:#5790C0}
+@media (hover: hover) and (pointer: fine) { body.demo-active #cfm button.cfm-demo-exit:hover {background:#5790C0} }
 #cfm .cfm-demo-exit .short{display:none}
 #cfm.compact .cfm-demo-exit .full{display:none}
 #cfm.compact .cfm-demo-exit .short{display:inline}
@@ -29995,7 +29998,7 @@ body.demo-active #cfm.compact button.cfm-demo-exit{font-size:11px;padding:8px 10
 #cfm .cfm-wmenu{position:absolute;top:calc(100% + 4px);right:0;z-index:30;min-width:200px;max-height:min(300px,72vh);overflow-y:auto;background:#13263A;border:1px solid var(--tile-line);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.55);padding:5px}
 #cfm .cfm-wmenu .mh{font-size:var(--t2xs);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-500);padding:6px 8px 4px}
 #cfm .cfm-wmenu .mi{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;padding:7px 8px;border:0;border-radius:6px;background:none;font:inherit;font-size:var(--txs);font-weight:600;color:var(--ink-900);text-align:left;cursor:pointer}
-#cfm .cfm-wmenu .mi:hover:not([disabled]){background:color-mix(in oklab,var(--tile-bg) 70%,transparent)}
+@media (hover: hover) and (pointer: fine) { #cfm .cfm-wmenu .mi:hover:not([disabled]) {background:color-mix(in oklab,var(--tile-bg) 70%,transparent)} }
 #cfm .cfm-wmenu .mi.on{background:var(--tile-bg);box-shadow:inset 0 0 0 1px var(--navy-300)}
 #cfm .cfm-wmenu .mi.on .lab::before{content:"✓ ";color:var(--navy-700)}
 #cfm .cfm-wmenu .mi.dim{color:var(--ink-500)}
@@ -30035,7 +30038,7 @@ body.demo-active #cfm.compact button.cfm-demo-exit{font-size:11px;padding:8px 10
 #cfm .cfm-sh-h{display:flex;align-items:center;gap:8px;padding:14px 16px 6px;position:sticky;top:0;background:var(--paper-soft);z-index:1}
 #cfm .cfm-sh-h h3{margin:0;font-size:var(--tlg);font-weight:800;flex:1}
 #cfm .cfm-exit{width:100%;padding:10px 12px;border-radius:var(--radius-md);border:1px solid var(--line);font-size:var(--tsm);font-weight:700;color:var(--ink-900);text-align:center}
-#cfm .cfm-exit:hover{background:var(--tile-bg)}
+@media (hover: hover) and (pointer: fine) { #cfm .cfm-exit:hover {background:var(--tile-bg)} }
 #cfm .cfm-grp{padding:16px 16px 6px;font-size:var(--tsm);font-weight:800;color:var(--navy-700)}
 #cfm .cfm-sec{padding:10px 16px;border-top:1px solid var(--line-soft)}
 #cfm .cfm-grp+.cfm-sec{border-top:0}
@@ -31619,7 +31622,8 @@ body.demo-active #cfm.compact button.cfm-demo-exit{font-size:11px;padding:8px 10
 @media (min-width:900px){
   body:not(.nav-landing).cf-maniac-hot #cf-side-rail [data-rail-tab="maniac"]{display:flex}
 }
-.cfrail-maniac,.cfrail-maniac:hover,.cfrail-maniac.is-on{color:var(--live-ice)}
+.cfrail-maniac, .cfrail-maniac.is-on {color:var(--live-ice)}
+@media (hover: hover) and (pointer: fine) { .cfrail-maniac:hover {color:var(--live-ice)} }
 .cfrail-maniac svg{fill:currentColor;stroke:none}
 .cfrail-maniac .cfmx-dot{position:absolute;top:8px;left:calc(50% + 9px);width:7px;height:7px;border-radius:50%;background:var(--live-ice);animation:cfmxPing 2s infinite}
 @keyframes cfmxPing{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--live-ice) 65%,transparent)}100%{box-shadow:0 0 0 7px transparent}}
@@ -32252,7 +32256,7 @@ body.demo-active #cfm.compact button.cfm-demo-exit{font-size:11px;padding:8px 10
 .cf-fb-qopts.off .cf-fb-preview{border-left-color:var(--ink-300)}
 .cf-fb-primary{display:block;width:100%;margin-top:18px;padding:13px;border-radius:12px;background:var(--navy-300);color:#fff;border:0;font:700 14px/1 var(--font-sans);cursor:pointer}
 .cf-fb-ghost{display:block;width:100%;margin-top:6px;background:transparent;color:var(--ink-500);font:500 14px/1 var(--font-sans);border:0;border-radius:var(--radius-sm);padding:11px 12px;cursor:pointer}
-.cf-fb-ghost:hover{color:var(--ink-700)}
+@media (hover: hover) and (pointer: fine) { .cf-fb-ghost:hover {color:var(--ink-700)} }
 .cf-fb-done-ico{width:56px;height:56px;border-radius:50%;background:var(--cheer-soft);display:grid;place-items:center;margin:16px auto 14px}
 .cf-fb-done-ico svg{width:28px;height:28px;stroke:var(--cheer);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .cf-fb-done h3{font:800 20px/1.2 var(--font-sans);color:var(--ink-900);text-align:center;outline:none;margin:0}
