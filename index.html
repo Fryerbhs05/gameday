@@ -18676,9 +18676,8 @@ body.is-admin .ci-pr,body.is-admin .ci-pr *{-webkit-tap-highlight-color:transpar
 .cin-d,.cin-a{font:500 12px/1.42 var(--font-sans);margin-top:6px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .cin-d{color:var(--ink-700)}
 .cin-a{color:var(--ink-500)}
-.cin-lk{display:inline-block;margin-top:7px;font:600 11px/1 var(--font-sans);color:var(--navy-700);text-decoration:none}
 .cin-empty{font:500 12px/1.35 var(--font-sans);color:var(--ink-500);padding:0 0 10px}
-.cin-skel div{height:46px;border-radius:8px;margin-bottom:10px}
+.cin-skel div{height:56px;border-radius:8px;margin-bottom:10px}
 .ci-acts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
 .ci-adj{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 10px;border-radius:10px;background:var(--tile-bg);border:1px solid var(--navy-300);color:var(--ink-900);font:700 12.5px/1 var(--font-sans);min-width:0;cursor:pointer}
 .ci-adj span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -19246,7 +19245,7 @@ body.is-admin .ci-pr,body.is-admin .ci-pr *{-webkit-tap-highlight-color:transpar
 </script>
 <script>
 /* ══ LINEUP CHECK-IN → PLAYER NOTES (owner preview, sw v436, 2026-12-13) ══════
-   Tap a check-in player row → his latest Sleeper news slides open under the row,
+   Tap a check-in player row → his single most recent Sleeper note (no outbound link) slides open under the row,
    same height glide as the matchup drawer's inline box score (.mpx); tap the row
    again to close, tap another row to swap. Whole row is the target, no tap tint.
    Source: https://api.sleeper.app/players/nfl/{sleeperId}/news?limit=N —
@@ -19256,7 +19255,7 @@ body.is-admin .ci-pr,body.is-admin .ci-pr *{-webkit-tap-highlight-color:transpar
    works on all three platforms. D/ST rows aren't stamped (Sleeper has no team news).
    Gated to cfIsAdmin; off in demo. In-memory 5-min cache, never localStorage. */
 (function(){
-  var N=3, TTL=5*60*1000, MS=300, cache={}, st=null;
+  var N=3, SHOW=1, TTL=5*60*1000, MS=300, cache={}, st=null;
   var SRC={rotoballer:'RotoBaller',fantasy_pros:'FantasyPros',rotowire:'RotoWire'};
   function on(){ try{ return typeof window.cfIsAdmin==='function'&&!!window.cfIsAdmin()&&!(window.inDemoMode&&window.inDemoMode()); }catch(e){ return false; } }
   function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -19280,20 +19279,19 @@ body.is-admin .ci-pr,body.is-admin .ci-pr *{-webkit-tap-highlight-color:transpar
   }
   function cardHTML(items,state){
     var body;
-    if(state==='load') body='<div class="cin-skel"><div class="skel"></div><div class="skel"></div></div>';
+    if(state==='load') body='<div class="cin-skel"><div class="skel"></div></div>';
     else if(state==='err') body='<div class="cin-empty">Couldn’t load notes right now.</div>';
     else if(!items||!items.length) body='<div class="cin-empty">No recent notes.</div>';
-    else body=items.slice().sort(function(a,b){ return (+b.published||0)-(+a.published||0); }).slice(0,N).map(function(x){
+    else body=items.slice().sort(function(a,b){ return (+b.published||0)-(+a.published||0); }).slice(0,SHOW).map(function(x){
       var m=x.metadata||{}, src=SRC[x.source]||String(x.source||'').replace(/_/g,' ');
-      var desc=String(m.description||'').trim(), an=String(m.analysis||'').trim(), url=String(m.url||'');
+      var desc=String(m.description||'').trim(), an=String(m.analysis||'').trim();
       return '<div class="cin-it"><div class="cin-t">'+esc(String(m.title||'Player note').trim())+'</div>'
         +'<div class="cin-m">'+esc(src)+(x.published?' · '+esc(ago(+x.published)):'')+'</div>'
         +(desc?'<div class="cin-d">'+esc(desc)+'</div>':'')
         +(an?'<div class="cin-a">'+esc(an)+'</div>':'')
-        +(/^https:\/\//.test(url)?'<a class="cin-lk" href="'+esc(url)+'" target="_blank" rel="noopener">Read at '+esc(src)+' ↗</a>':'')
         +'</div>';
     }).join('');
-    return '<div class="cin-card"><div class="cin-hd">Latest notes</div>'+body+'</div>';
+    return '<div class="cin-card"><div class="cin-hd">Latest note</div>'+body+'</div>';
   }
   function reduced(){ try{ return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; } }
   function innerH(el){ return el.firstChild?el.firstChild.offsetHeight:0; }
