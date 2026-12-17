@@ -16,9 +16,12 @@
 //
 // Response:
 // { as_of, season, week, roster_at, stale_roster,
-//   live: [{ id, detail, url, poss, away:{abbr,score,root}, home:{...},
+//   live: [{ id, at, detail, url, poss, away:{abbr,score,root}, home:{...},
 //            cheer:[P], boo:[P], torn:[P] }],      ← live games, biggest stake first
-//   next: { at, away, home } | null }               ← next kickoff when none are live
+//   upcoming: [same, without poss],                 ← up to 10 games not started yet,
+//                                                     soonest first, then biggest stake
+//   next: { at, away, home } | null }               ← the first of upcoming (kept for
+//                                                     older widget versions)
 // P = { name, pos, team, n }   n = leagues it counts in (torn: n = helps, m = hurts)
 // root = net leagues on that team (players helping minus hurting): >0 root for them.
 //
@@ -30,6 +33,7 @@ const O = require('../_lib/observe');
 const SCOREBOARD = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard';
 const OWNER_EMAIL = String(process.env.OWNER_EMAILS || 'fryerm@net.elmhurst.edu').split(',')[0].trim().toLowerCase();
 const CACHE_MS = 45e3;
+const MAX_UPCOMING = 10;
 const TEAM_ALIAS = { WSH: 'WAS', JAC: 'JAX', LA: 'LAR', OAK: 'LV', SD: 'LAC', STL: 'LAR' };
 const norm = (t) => { const T = String(t || '').toUpperCase(); return TEAM_ALIAS[T] || T; };
 
@@ -75,21 +79,15 @@ async function build() {
     }
   }
 
-  const live = [];
-  let next = null;
+  const live = [], upcoming = [];
   for (const ev of sb.events || []) {
     const comp = ev.competitions && ev.competitions[0];
     if (!comp) continue;
     const st = (comp.status && comp.status.type) || {};
+    if (st.state !== 'in' && st.state !== 'pre') continue;
     const cs = comp.competitors || [];
     const away = side(cs.find((c) => c.homeAway === 'away') || {});
     const home = side(cs.find((c) => c.homeAway === 'home') || {});
-    if (st.state === 'pre') {
-      const at = Date.parse(ev.date);
-      if (Number.isFinite(at) && (!next || at < next.at)) next = { at, away: away.abbr, home: home.abbr };
-      continue;
-    }
-    if (st.state !== 'in') continue;
     const players = [...(byTeam[away.abbr] || []), ...(byTeam[home.abbr] || [])];
     const cheer = [], boo = [], torn = [];
     const net = { [away.abbr]: 0, [home.abbr]: 0 };
@@ -104,8 +102,10 @@ async function build() {
     const sit = comp.situation || {};
     const poss = sit.possession === away.id ? away.abbr : sit.possession === home.id ? home.abbr : null;
     const link = (ev.links || []).find((l) => (l.rel || []).includes('summary'));
-    live.push({
+    const at = Date.parse(ev.date);
+    (st.state === 'in' ? live : upcoming).push({
       id: String(ev.id),
+      at: Number.isFinite(at) ? new Date(at).toISOString() : null,
       detail: String(st.shortDetail || st.detail || '').slice(0, 24),
       url: (link && link.href) || `https://www.espn.com/nfl/game/_/gameId/${ev.id}`,
       poss,
@@ -116,7 +116,12 @@ async function build() {
     });
   }
   live.sort((a, b) => b.stake - a.stake);
+  // Upcoming: soonest kickoff first; games that start together go biggest stake first.
+  upcoming.sort((a, b) => Date.parse(a.at || 0) - Date.parse(b.at || 0) || b.stake - a.stake);
+  const soon = upcoming.slice(0, MAX_UPCOMING);
   live.forEach((g) => { delete g.stake; });
+  soon.forEach((g) => { delete g.stake; delete g.poss; });
+  const first = soon[0];
 
   return {
     as_of: new Date().toISOString(),
@@ -124,7 +129,8 @@ async function build() {
     roster_at: roster ? roster.updated_at : null,
     stale_roster: !sameWeek,
     live,
-    next: next ? { at: new Date(next.at).toISOString(), away: next.away, home: next.home } : null
+    upcoming: soon,
+    next: first ? { at: first.at, away: first.away.abbr, home: first.home.abbr } : null
   };
 }
 
