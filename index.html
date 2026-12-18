@@ -7401,6 +7401,42 @@
     var ref=new URLSearchParams(location.search).get('ref');
     if(ref){ref=String(ref).slice(0,16);localStorage.setItem(REF,ref);if(new URLSearchParams(location.search).get('via')!=='iab')window.cfTrack('referred_visit',{ref:ref});}  /* via=iab: same visitor hopping out of Instagram/X — already counted there */
   }catch(e){}
+  /* Presence heartbeat (2026-12-17) — feeds the live "online now" count
+     (GET /api/track?online=1). One beat every 60s while the page is VISIBLE,
+     immediately on coming back to the foreground, and an 'off' beacon when the
+     tab is hidden/closed so the count drops right away instead of after the
+     150s server window. Hidden tabs never beat (iOS suspends them anyway).
+     Writes one presence row per device server-side — never an events row. */
+  (function(){
+    var HB_MS=60000,timer=null,last=0;
+    function body(state){
+      var demo=false,pwa=false;
+      try{demo=(typeof window.inDemoMode==='function')&&!!window.inDemoMode();}catch(e){}
+      try{pwa=!!(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);}catch(e){}
+      return JSON.stringify({anon_id:anonId(),hb:state,demo:demo,pwa:pwa});
+    }
+    function send(state){
+      try{
+        var b=body(state);
+        if(state==='off'&&navigator.sendBeacon){navigator.sendBeacon('/api/track',b);return;}
+        fetch('/api/track',{method:'POST',credentials:'include',keepalive:true,
+          headers:{'Content-Type':'application/json'},body:b}).catch(function(){});
+      }catch(e){}
+    }
+    function beat(){ if(document.visibilityState!=='visible')return; last=Date.now(); send('on'); }
+    function start(){
+      if(timer)clearInterval(timer);
+      if(Date.now()-last>15000)beat();   /* don't double-beat on a quick app switch */
+      timer=setInterval(beat,HB_MS);
+    }
+    function stop(){ if(timer){clearInterval(timer);timer=null;} }
+    document.addEventListener('visibilitychange',function(){
+      if(document.visibilityState==='visible')start(); else {stop();send('off');last=0;}
+    });
+    window.addEventListener('pagehide',function(){stop();send('off');});
+    window.addEventListener('pageshow',function(e){if(e.persisted&&document.visibilityState==='visible')start();});
+    if(document.visibilityState==='visible')setTimeout(start,1000);
+  })();
   /* app_open — once per page load, after boot settles. */
   window.addEventListener('load',function(){
     setTimeout(function(){
